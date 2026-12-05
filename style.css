@@ -431,6 +431,12 @@ td dt {
     z-index: 49;
 }
 
+.overlay_ctrl-social {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
 #scan-devices {
     font-weight: 700;
     border: none;
