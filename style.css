@@ -626,3 +626,13 @@ svg.led_error circle {
     margin-top: 0;
     min-width: 0;
 }
+
+.icon-inline {
+  width: 0.9em;
+  height: 0.9em;
+  min-width: 1em;
+  padding-bottom: 0.1em;
+  padding-left: 0.1em;
+  padding-right: 0.1em;
+  vertical-align: middle;
+}

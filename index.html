@@ -46,6 +46,11 @@
         let el = window.open(link, '_blank');
         if (el) el.focus();
       }
+      window._sendEmail = function _sendEmail() {
+        let t = '==QbvNmLslWYtdGQoN2Z6FWb';
+        //alert(btoa('xxx@yyy.com').split("").reverse().join("")); // xxx&commat;yyy&period;com
+        location.href = 'mailto:' + atob(t.split("").reverse().join("")) + '?subject=MAZG GmbH';
+      }
       window.onload = function _onload() {
         feather.replace();
       }
@@ -61,7 +66,7 @@
                   <circle id="sc" fill="#eb0000" cx="300" cy="50" r="25"/>
               </g>
           </defs>
-          <title>mazg</title>
+          <title>MAZG</title>
           <circle id="rb" fill="#eb0000" cx="300" cy="300" r="200" />
           <g id="rs">
               <use id="r1" x="0" y="0" href="#sv" transform="rotate(45 300 300)"/>
@@ -77,36 +82,36 @@
               </g>
           </g>
         </svg>
-        <h1 style="vertical-align:middle; display:inline">MAZG GmbH</h1>
+        <h1 style="vertical-align:middle; display:inline">MAZG</h1>
         <div class="overlay_ctrl overlay_ctrl-social"" style="top:0.5em;right:0.5em;">
-          <div class="overlay_button" onclick="window.clickLink('https://twitter.com/mazgch/');" 
-            style="margin-left:6px;" title="Twitter @mazgch"><i data-feather="twitter"></i></div>
+          <div class="overlay_button" onclick="window._sendEmail();"
+            title="Email"><i data-feather="mail"></i></div>
           <div class="overlay_button" onclick="window.clickLink('https://www.linkedin.com/in/michael-ammann/');"
             title="LinkedIn"><i data-feather="linkedin"></i></div>
           <div class="overlay_button" onclick="window.clickLink('https://github.com/mazgch/hpg');"
-            title="Github Project Documentation"><i data-feather="github"></i></div>
+            title="GitHub project documentation"><i data-feather="github"></i></div>
           <div class="overlay_button" onclick="window.clickLink('https://youtube.com/@mazgch?sub_confirmation=1');"
-            title="Youtube"><i data-feather="youtube"></i></div>
+            title="YouTube"><i data-feather="youtube"></i></div>
+          <div class="overlay_button" onclick="window.clickLink('https://twitter.com/mazgch/');" 
+            title="Twitter @mazgch"><i data-feather="twitter"></i></div>
         </div>
       </div>
       <div>
         <h2>About</h2>
         <p>
-          MAZG GmbH provides consulting, development, and engineering
-          services at the intersection of business and technology. 
-          I help companies shape strategies, develop business opportunities, 
-          and bring projects to life.
+          MAZG GmbH provides strategic consultancy, technical development, and engineering
+          by drawing on its founder’s experience. The company combines market insight and
+          technical expertise to help clients identify business opportunities, shape market
+          and product strategies, and develop practical solutions.
         </p>
         <p>
-          My focus is on electronics, software, communications, and
-          digital technologies from initial concepts and strategic
-          advice to hands-on development and implementation.
+          Its technical expertise covers receiver architecture, software, hardware, and
+          positioning performance, from the inner workings of GNSS receivers
+          to their integration and application in real-world products and systems.
         </p>
-        <p>Have an idea to explore or a technical or startegic challenge to solve?
-          <a href="https://www.linkedin.com/in/michael-ammann/" target="_blank" rel="noopener noreferrer">Get in touch</a> to discuss how I can help.
+        <p>Have a technical or strategic challenge? Get in touch to discuss how MAZG can help.
         </p>
-        
-        <h2>Team / Experience</h2>
+        <h2>Team / experience</h2>
         <div class="team-member">
           <img class="team-photo" src="michael.jpeg" alt="Michael Ammann" loading="lazy">
           <p>
@@ -117,7 +122,8 @@
             initial idea to practical implementation. My approach is hands-on: 
             exploring ideas, developing solutions, and testing them in practice.<br>
             I have been working in the GNSS industry since 1999. I've worked at <a href="https://www.u-blox.com" target="_blank" rel="noopener noreferrer">u-blox</a> in R&D, marketing, sales, and management roles. As the inventor of u-center and holder of several GNSS patents, I've shown strong leadership and a passion for hands-on problem-solving. I've helped to significantly growing the business and secured $100M+ opportunities from key customers.<br>
-            <a href="https://www.linkedin.com/in/michael-ammann/" target="_blank" rel="noopener noreferrer">🔗 LinkedIn profile</a>
+            <a href="https://www.linkedin.com/in/michael-ammann/" target="_blank" rel="noopener noreferrer"><i data-feather="linkedin" class="icon-inline"></i> LinkedIn profile</a><br>
+            <a href="javascript:window._sendEmail()"><i data-feather="mail" class="icon-inline"></i> Contact by Email</a>
           </p>
         </div>
         
@@ -133,8 +139,8 @@
                 A browser-based tool for exploring and analyzing GNSS receiver logs (UBX/NMEA). The application combines map-based track visualization, timeline playback, and interactive charts to investigate positioning accuracy, satellite signal quality, and receiver behavior.
                 Supports UBX log imports, reference-track comparisons, statistical and frequency-domain analysis, and saving analysis environments for later review.
                 Built to make detailed GNSS measurements easier to inspect and communicate.<br>
-                <a href="https://youtu.be/VauE5su2y-k" target="_blank" rel="noopener noreferrer">🔗 Demo video</a><br>
-                <a href="https://hpg.mazg.ch/monitor/viewer.html" target="_blank" rel="noopener noreferrer">🔗 GNSS Log Viewer webpage</a>
+                <a href="https://hpg.mazg.ch/monitor/viewer.html" target="_blank" rel="noopener noreferrer"><i data-feather="link" class="icon-inline"></i> GNSS Log Viewer</a><br>
+                <a href="https://youtu.be/VauE5su2y-k" target="_blank" rel="noopener noreferrer"><i data-feather="youtube" class="icon-inline"></i> Demo video</a>
               </p>
             </div>
           </div>
@@ -146,21 +152,23 @@
               <img src="hpg2.jpeg" alt="GNSS Live Monitor" loading="lazy">
             </div>
             <div class="project-description">
-              <p>Monitor online tool that allows you to visualize the data of a GNSS receiver. You can plot graph, export data to Excel or other offline tools. Satellite information as well as a map overlay are even available. The different messages and commands can be analyzed in a console. Worhs seamlessly with the HPG solution using websockets. Supports direct connection using Serial, USB or BLE on selcted browsers (Chrome/Edge).<br>
-                <a href="http://hpg.mazg.ch/monitor/index.html" target="_blank" rel="noopener noreferrer">🔗 GNSS Monitor webpage</a></p>
+              <p>Monitor online tool that allows you to visualize the data of a GNSS receiver. You can plot graph, export data to Excel or other offline tools. Satellite information as well as a map overlay are even available. The different messages and commands can be analyzed in a console. Worhs seamlessly with the HPG solution using WebSockets. Supports direct connection using serial, USB or BLE on selcted browsers (Chrome/Edge).<br>
+                <a href="http://hpg.mazg.ch/monitor/index.html" target="_blank" rel="noopener noreferrer"><i data-feather="link" class="icon-inline"></i> GNSS Monitor</a>
+              </p>
             </div>
           </div>
         </article>
         <article class="project">
-          <h3>High Precision GNSS and RTK Solution</h3>
+          <h3>High precision GNSS and RTK solution</h3>
           <div class="project-body">
             <div class="project-images">
-              <img src="hpg.jpeg" alt="High Precision GNSS and RTK project" loading="lazy">
+              <img src="hpg.jpeg" alt="High precision GNSS and RTK project" loading="lazy">
             </div>
             <div class="project-description">
-              <p>A comprehensive RTK GNSS solution developed in my spare time, demonstrating my hardware, software and web engineering expertise. It features a GNSS L1/L2 receiver with RTK and IMU-based Sensor Fusion. The solution is versatile, receiving correction data via satellite or IP connectivity using Cellular, Wi-Fi or Bluetooth. It is enabling high-precision positioning across various applications, from robotics, drones to agriculture.<br>
-                <a href="https://youtube.com/playlist?list=PL2_anu1A0T7t96QxOAa9ln5qbBdUn92Uo&si=TyLS3oYYonSPmK4j" target="_blank" rel="noopener noreferrer">🔗 Playlist with demo videos</a><br>
-                <a href="https://github.com/mazgch/hpg" target="_blank" rel="noopener noreferrer">🔗 Hardware and firmware</a></p>
+              <p>A comprehensive RTK GNSS solution developed in my spare time, demonstrating my hardware, software and web engineering expertise. It features a multi-band GNSS receiver with RTK and IMU-based sensor fusion. The solution is versatile, receiving correction data via satellite or IP connectivity using cellular, Wi-Fi or Bluetooth. It is enabling high-precision positioning across various applications, from robotics, drones to agriculture.<br>
+                <a href="https://github.com/mazgch/hpg" target="_blank" rel="noopener noreferrer"><i data-feather="github" class="icon-inline"></i> Hardware and firmware</a><br>
+                <a href="https://youtube.com/playlist?list=PL2_anu1A0T7t96QxOAa9ln5qbBdUn92Uo&si=TyLS3oYYonSPmK4j" target="_blank" rel="noopener noreferrer"><i data-feather="youtube" class="icon-inline"></i> Demo videos</a>
+              </p>
             </div>
           </div>
         </article>
@@ -177,7 +185,7 @@
       <p>
         UID: CHE-438.866.352<br>
         Registered in the Commercial Register of the Canton of Zug, Switzerland<br>
-        Managing director & Founder: Michael Ammann
+        Managing director & founder: Michael Ammann
       </p>
       <p><small>&copy; 2026 MAZG GmbH</small></p>
     </div>
